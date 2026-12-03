@@ -126,114 +126,74 @@
     flex: 1;
     min-width: 0;
 }
+.admin-menu-toggle {
+    display: none;
+}
+
+.admin-overlay {
+    display: none;
+}
 
 @media (max-width: 768px) {
     .admin-sidebar {
-        width: 190px;
-        min-width: 190px;
-        padding: 20px 10px;
+        width: 200px;
+        min-width: 200px;
     }
 }
-
-
-@media (max-width: 768px) {
-    .admin-sidebar {
-        width: 190px;
-        min-width: 190px;
-        padding: 20px 10px;
-        flex-shrink: 0;
-    }
-}
-
 
 @media (max-width: 550px) {
+
     .admin-layout {
-        flex-direction: column;
+        display: block;
         min-height: 100vh;
     }
 
+    .admin-menu-toggle {
+        display: grid;
+        place-items: center;
+        position: fixed;
+        top: 12px;
+        right: 15px;
+        width: 42px;
+        height: 42px;
+        z-index: 1002;
+        border: none;
+        border-radius: 8px;
+        background: #4338ca;
+        color: white;
+        font-size: 22px;
+        cursor: pointer;
+    }
+
     .admin-sidebar {
-        width: 100%;
-        min-width: 100%;
-        min-height: auto;
-        height: auto;
-        padding: 15px;
-        position: relative;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1001;
+        width: 270px;
+        min-width: 270px;
+        height: 100vh;
+        min-height: 100vh;
+        overflow-y: auto;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
     }
 
-    .admin-logo {
-        padding: 5px 5px 15px;
+    .admin-sidebar.show {
+        transform: translateX(0);
     }
 
-    .admin-logo h2 {
-        font-size: 20px;
-    }
-
-    .admin-logo span {
+    .admin-overlay {
         display: block;
-    }
-
-    .admin-user-info {
-        padding: 15px 5px;
-        justify-content: flex-start;
-    }
-
-    .admin-user-info > div:last-child {
-        display: block;
-    }
-
-    .admin-user-info h4 {
-        font-size: 13px;
-        overflow-wrap: anywhere;
-    }
-
-    .admin-navigation {
-        padding-top: 15px;
-    }
-
-    .admin-nav-heading {
-        display: block;
-    }
-
-    .admin-navigation {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 5px;
-    }
-
-    .admin-nav-heading {
-        width: 100%;
-    }
-
-    .admin-nav-link {
-        display: flex;
-        width: auto;
-        padding: 10px;
-        margin: 0;
-        font-size: 12px;
-    }
-
-    .admin-nav-link span {
-        font-size: 16px;
-    }
-
-    .admin-sidebar-bottom {
-        margin-top: 15px;
-        padding-top: 10px;
-    }
-
-    .admin-logout-btn {
-        justify-content: flex-start;
-        font-size: 13px;
-    }
-
-    .admin-logout-btn span {
-        font-size: 16px;
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        background: rgba(0, 0, 0, 0.5);
     }
 
     .admin-layout-content {
         width: 100%;
         min-width: 0;
+        min-height: 100vh;
     }
 }
-
