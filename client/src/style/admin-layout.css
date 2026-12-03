@@ -145,43 +145,95 @@
     }
 }
 
+
 @media (max-width: 550px) {
+    .admin-layout {
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
     .admin-sidebar {
-        width: 180px;
-        min-width: 180px;
-        padding: 15px 10px;
+        width: 100%;
+        min-width: 100%;
+        min-height: auto;
+        height: auto;
+        padding: 15px;
+        position: relative;
+    }
+
+    .admin-logo {
+        padding: 5px 5px 15px;
     }
 
     .admin-logo h2 {
         font-size: 20px;
     }
 
-    .admin-logo span,
-    .admin-nav-heading {
-        display: none;
+    .admin-logo span {
+        display: block;
     }
 
     .admin-user-info {
-        display: flex;
+        padding: 15px 5px;
         justify-content: flex-start;
-        gap: 10px;
     }
 
     .admin-user-info > div:last-child {
         display: block;
-        min-width: 0;
     }
 
     .admin-user-info h4 {
+        font-size: 13px;
         overflow-wrap: anywhere;
+    }
+
+    .admin-navigation {
+        padding-top: 15px;
+    }
+
+    .admin-nav-heading {
+        display: block;
+    }
+
+    .admin-navigation {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .admin-nav-heading {
+        width: 100%;
     }
 
     .admin-nav-link {
         display: flex;
-        font-size: 13px;
+        width: auto;
+        padding: 10px;
+        margin: 0;
+        font-size: 12px;
     }
 
     .admin-nav-link span {
-        font-size: 18px;
+        font-size: 16px;
+    }
+
+    .admin-sidebar-bottom {
+        margin-top: 15px;
+        padding-top: 10px;
+    }
+
+    .admin-logout-btn {
+        justify-content: flex-start;
+        font-size: 13px;
+    }
+
+    .admin-logout-btn span {
+        font-size: 16px;
+    }
+
+    .admin-layout-content {
+        width: 100%;
+        min-width: 0;
     }
 }
+
