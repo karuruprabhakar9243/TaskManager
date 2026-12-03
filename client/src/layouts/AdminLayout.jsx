@@ -1,4 +1,5 @@
 
+import { useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import "../style/admin-layout.css";
@@ -6,15 +7,38 @@ import "../style/admin-layout.css";
 function AdminLayout() {
     const { user, logout } = useAuth();
     const navigate = useNavigate();
+    const [menuOpen, setMenuOpen] = useState(false);
 
     const handleLogout = async () => {
+        setMenuOpen(false);
         await logout();
         navigate("/login");
     };
 
+    const closeMenu = () => {
+        setMenuOpen(false);
+    };
+
     return (
         <div className="admin-layout">
-            <aside className="admin-sidebar">
+
+            <button
+                type="button"
+                className="admin-menu-toggle"
+                onClick={() => setMenuOpen(!menuOpen)}
+            >
+                {menuOpen ? "✕" : "☰"}
+            </button>
+
+            {menuOpen && (
+                <div
+                    className="admin-overlay"
+                    onClick={closeMenu}
+                />
+            )}
+
+            <aside className={`admin-sidebar ${menuOpen ? "show" : ""}`}>
+
                 <div className="admin-logo">
                     <h2>TaskManager</h2>
                     <span>Admin Panel</span>
@@ -36,6 +60,7 @@ function AdminLayout() {
 
                     <NavLink
                         to="/admin/dashboard"
+                        onClick={closeMenu}
                         className={({ isActive }) =>
                             isActive ? "admin-nav-link active" : "admin-nav-link"
                         }
@@ -46,6 +71,7 @@ function AdminLayout() {
 
                     <NavLink
                         to="/admin/tasks"
+                        onClick={closeMenu}
                         className={({ isActive }) =>
                             isActive ? "admin-nav-link active" : "admin-nav-link"
                         }
@@ -56,6 +82,7 @@ function AdminLayout() {
 
                     <NavLink
                         to="/admin/create-task"
+                        onClick={closeMenu}
                         className={({ isActive }) =>
                             isActive ? "admin-nav-link active" : "admin-nav-link"
                         }
@@ -66,6 +93,7 @@ function AdminLayout() {
 
                     <NavLink
                         to="/admin/users"
+                        onClick={closeMenu}
                         className={({ isActive }) =>
                             isActive ? "admin-nav-link active" : "admin-nav-link"
                         }
@@ -85,11 +113,13 @@ function AdminLayout() {
                         Logout
                     </button>
                 </div>
+
             </aside>
 
-            <div className="admin-layout-content">
+            <main className="admin-layout-content">
                 <Outlet />
-            </div>
+            </main>
+
         </div>
     );
 }
